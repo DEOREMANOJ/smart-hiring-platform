@@ -22,8 +22,8 @@ public class JobService {
     private final JobRepository jobRepository;
     private final UserRepository userRepository;
 
-    public JobResponse createJob(JobRequest request) {
-        User recruiter = userRepository.findById(request.getRecruiterId())
+    public JobResponse createJob(JobRequest request, String recruiterEmail) {
+        User recruiter = userRepository.findByEmail(recruiterEmail)
                 .orElseThrow(() -> new ResourceNotFoundException("Recruiter not found"));
 
         if (recruiter.getRole() != Role.RECRUITER) {

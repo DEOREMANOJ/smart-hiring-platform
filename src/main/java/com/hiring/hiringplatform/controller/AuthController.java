@@ -1,5 +1,7 @@
 package com.hiring.hiringplatform.controller;
 
+import com.hiring.hiringplatform.dto.LoginRequest;
+import com.hiring.hiringplatform.dto.LoginResponse;
 import com.hiring.hiringplatform.dto.RegisterRequest;
 import com.hiring.hiringplatform.dto.UserResponse;
 import com.hiring.hiringplatform.entity.User;
@@ -23,5 +25,10 @@ public class AuthController {
         UserResponse response = new UserResponse(
                 user.getId(), user.getName(), user.getEmail(), user.getRole());
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @PostMapping("/login")
+    public LoginResponse login(@Valid @RequestBody LoginRequest request) {
+        return userService.login(request);
     }
 }
