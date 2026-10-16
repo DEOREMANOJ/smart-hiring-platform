@@ -31,10 +31,12 @@ public class SecurityConfig {
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/**", "/error").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/jobs/**").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/jobs").hasRole("RECRUITER")
-                .anyRequest().authenticated())
+            	    .requestMatchers("/api/auth/**", "/error").permitAll()
+            	    .requestMatchers(HttpMethod.GET, "/api/jobs/**").permitAll()
+            	    .requestMatchers(HttpMethod.POST, "/api/jobs").hasRole("RECRUITER")
+            	    .requestMatchers(HttpMethod.POST, "/api/jobs/*/apply").hasRole("CANDIDATE")
+            	    .requestMatchers(HttpMethod.GET, "/api/applications/my").hasRole("CANDIDATE")
+            	    .anyRequest().authenticated())
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
