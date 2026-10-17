@@ -32,6 +32,8 @@ public class SecurityConfig {
             .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
             .authorizeHttpRequests(auth -> auth
             	    .requestMatchers("/api/auth/**", "/error").permitAll()
+            	    .requestMatchers(HttpMethod.GET, "/api/jobs/*/applicants").hasRole("RECRUITER")
+            	    .requestMatchers(HttpMethod.PATCH, "/api/applications/*/status").hasRole("RECRUITER")
             	    .requestMatchers(HttpMethod.GET, "/api/jobs/**").permitAll()
             	    .requestMatchers(HttpMethod.POST, "/api/jobs").hasRole("RECRUITER")
             	    .requestMatchers(HttpMethod.POST, "/api/jobs/*/apply").hasRole("CANDIDATE")

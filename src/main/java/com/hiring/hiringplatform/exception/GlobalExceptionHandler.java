@@ -45,6 +45,11 @@ public class GlobalExceptionHandler {
 		return build(HttpStatus.UNAUTHORIZED, ex.getMessage(), null);
 	}
 
+	@ExceptionHandler(ForbiddenException.class)
+	public ResponseEntity<Map<String, Object>> handleForbidden(ForbiddenException ex) {
+		return build(HttpStatus.FORBIDDEN, ex.getMessage(), null);
+	}
+
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<Map<String, Object>> handleOther(Exception ex) {
 		return build(HttpStatus.INTERNAL_SERVER_ERROR, "Something went wrong", null);

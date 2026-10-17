@@ -10,4 +10,5 @@ import java.util.List;
 public interface ApplicationRepository extends JpaRepository<Application, Long> {
     boolean existsByCandidateAndJob(User candidate, Job job);
     List<Application> findByCandidateOrderByAppliedAtDesc(User candidate);
+    List<Application> findByJobOrderByAppliedAtDesc(Job job);
 }
