@@ -33,6 +33,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
             	    .requestMatchers("/api/auth/**", "/error").permitAll()
             	    .requestMatchers(HttpMethod.GET, "/api/jobs/*/applicants").hasRole("RECRUITER")
+            	    .requestMatchers(HttpMethod.GET, "/api/jobs/*/match").hasRole("CANDIDATE")
+            	    .requestMatchers("/api/profile/**").hasRole("CANDIDATE")
             	    .requestMatchers(HttpMethod.PATCH, "/api/applications/*/status").hasRole("RECRUITER")
             	    .requestMatchers(HttpMethod.GET, "/api/jobs/**").permitAll()
             	    .requestMatchers(HttpMethod.POST, "/api/jobs").hasRole("RECRUITER")
