@@ -11,6 +11,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/jobs")
 @RequiredArgsConstructor
@@ -33,5 +35,10 @@ public class JobController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "5") int size) {
         return jobService.searchJobs(keyword, location, minSalary, page, size);
+    }
+
+    @GetMapping("/mine")
+    public List<JobResponse> myJobs(Authentication authentication) {
+        return jobService.getMyJobs(authentication.getName());
     }
 }

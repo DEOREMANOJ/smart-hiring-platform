@@ -1,11 +1,14 @@
 package com.hiring.hiringplatform.repository;
 
 import com.hiring.hiringplatform.entity.Job;
+import com.hiring.hiringplatform.entity.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+
+import java.util.List;
 
 public interface JobRepository extends JpaRepository<Job, Long> {
 
@@ -22,4 +25,6 @@ public interface JobRepository extends JpaRepository<Job, Long> {
                      @Param("location") String location,
                      @Param("minSalary") Double minSalary,
                      Pageable pageable);
+
+    List<Job> findByRecruiterOrderByCreatedAtDesc(User recruiter);
 }

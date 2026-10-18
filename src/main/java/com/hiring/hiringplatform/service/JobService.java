@@ -18,6 +18,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class JobService {
@@ -60,6 +62,14 @@ public class JobService {
                 result.getContent().stream().map(this::toResponse).toList(),
                 result.getNumber(), result.getSize(),
                 result.getTotalElements(), result.getTotalPages());
+    }
+
+    @Transactional(readOnly = true)
+    public List<JobResponse> getMyJobs(String recruiterEmail) {
+        User recruiter = userRepository.findByEmail(recruiterEmail)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+        return jobRepository.findByRecruiterOrderByCreatedAtDesc(recruiter)
+                .stream().map(this::toResponse).toList();
     }
 
     private String blankToNull(String value) {
