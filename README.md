@@ -92,20 +92,15 @@ Requirements: JDK 17, MySQL 8, Maven (or the included `mvnw`).
 
 1. Create the database:
 ```sql
-   CREATE DATABASE hiring_platform;
+CREATE DATABASE hiring_platform;
 ```
-2. Edit `src/main/resources/application.properties`:
-```properties
-   spring.datasource.url=jdbc:mysql://localhost:3306/hiring_platform
-   spring.datasource.username=root
-   spring.datasource.password=YOUR_PASSWORD
-   spring.jpa.hibernate.ddl-auto=update
-   jwt.secret=put-a-random-secret-of-at-least-32-characters-here
-   jwt.expiration-ms=86400000
-```
+2. Set these environment variables:
+   - `DB_PASSWORD`: your MySQL password
+   - `JWT_SECRET`: a random string of 32 or more characters
+   - Optional: `DB_URL` and `DB_USERNAME` (defaults: `jdbc:mysql://localhost:3305/hiring_platform` and `root`)
 3. Start the app:
 ```
-   mvnw spring-boot:run
+mvnw spring-boot:run
 ```
    The API runs at `http://localhost:8080`.
 
